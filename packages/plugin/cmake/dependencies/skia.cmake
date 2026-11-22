@@ -191,6 +191,7 @@ if(APPLE)
         LOG_CONFIGURE ON
         LOG_BUILD ON
         LOG_INSTALL ON
+        LOG_OUTPUT_ON_FAILURE ON
     )
 else()
     ExternalProject_Add(
@@ -219,6 +220,7 @@ else()
         LOG_CONFIGURE ON
         LOG_BUILD ON
         LOG_INSTALL ON
+        LOG_OUTPUT_ON_FAILURE ON
     )
 endif()
 

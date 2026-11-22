@@ -62,6 +62,17 @@ jobs:
       - name: Build installer and all Windows packages
         run: pnpm run package
 
+      - name: Upload native build diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: windows-native-build-logs
+          path: |
+            packages/plugin/build-release/skia_build/**/*.log
+            packages/plugin/build-release/CMakeFiles/CMakeConfigureLog.yaml
+            packages/plugin/skia/out/**/args.gn
+          if-no-files-found: ignore
+
       - name: Verify installer contents
         run: |
           $requiredFiles = @('install.jsfl', 'manifest.json', 'bin/7z.exe', 'bin/7z.dll', 'bin/info.exe')
