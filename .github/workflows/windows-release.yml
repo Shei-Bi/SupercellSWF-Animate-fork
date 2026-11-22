@@ -60,7 +60,9 @@ jobs:
         run: pnpm --dir packages/plugin run generate:flatbuffers
 
       - name: Build installer and all Windows packages
-        run: pnpm run package
+        run: |
+          pnpm run package 2>&1 | Tee-Object -FilePath windows-package-build.log
+          exit $LASTEXITCODE
 
       - name: Upload native build diagnostics
         if: failure()
@@ -68,6 +70,7 @@ jobs:
         with:
           name: windows-native-build-logs
           path: |
+            windows-package-build.log
             packages/plugin/build-release/skia_build/**/*.log
             packages/plugin/build-release/CMakeFiles/CMakeConfigureLog.yaml
             packages/plugin/skia/out/**/args.gn
